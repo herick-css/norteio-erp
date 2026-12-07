@@ -1,6 +1,7 @@
 import api from '../services/api'
 import { useState } from 'react'
 import { LogoCompleta } from '../components/Logo'
+import FundoVideo from '../components/FundoVideo'
 
 export default function Login({ onLogin }) {
   const [email, setEmail] = useState('')
@@ -23,6 +24,7 @@ export default function Login({ onLogin }) {
         <button disabled={busy} type="submit">{busy ? "Entrando..." : "Entrar no Sistema"}</button>
         {erro && <p role="alert" className="erro">{erro}</p>}
       </form>
+      <FundoVideo />
     </div>
   )
 }

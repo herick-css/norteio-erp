@@ -52,6 +52,7 @@
   --campo-placeholder: var(--neutral-text-secondary);
   --tabela-cabecalho: var(--neutral-bg);
   --login-fundo: var(--neutral-sidebar-bg);
+  --login-caixa: rgba(255, 255, 255, .9);       /* superfície a 90% sobre o vídeo */
   --veu-hover: rgba(0, 0, 0, .12);               /* escurece o botão ao passar o mouse */
   --overlay: rgba(16, 34, 41, .55);
   --sombra-sm: 0 1px 2px rgba(16, 34, 41, .06);
@@ -108,6 +109,7 @@
   --campo-placeholder: var(--neutral-text-secondary);
   --tabela-cabecalho: var(--neutral-bg);
   --login-fundo: var(--neutral-bg);
+  --login-caixa: rgba(38, 34, 30, .9);
   --veu-hover: rgba(255, 255, 255, .14);         /* clareia o botão ao passar o mouse */
   --overlay: rgba(0, 0, 0, .65);
   --sombra-sm: 0 1px 2px rgba(0, 0, 0, .35);
@@ -164,6 +166,7 @@
     --campo-placeholder: var(--neutral-text-secondary);
     --tabela-cabecalho: var(--neutral-bg);
     --login-fundo: var(--neutral-bg);
+    --login-caixa: rgba(38, 34, 30, .9);
     --veu-hover: rgba(255, 255, 255, .14);         /* clareia o botão ao passar o mouse */
     --overlay: rgba(0, 0, 0, .65);
     --sombra-sm: 0 1px 2px rgba(0, 0, 0, .35);
@@ -250,8 +253,23 @@ input::placeholder { color: var(--campo-placeholder); opacity: 1; }
 .notif-item .icon.info { background: var(--primary-light-bg); }
 .notif-item .title { font-weight: 600; margin-bottom: 2px; }
 .notif-item .desc { color: var(--neutral-text-secondary); }
-.login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--login-fundo); }
-.login-box { background: var(--neutral-surface); padding: 40px; border-radius: 16px; width: 400px; box-shadow: var(--sombra-login); }
+.login-page { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--login-fundo); }
+/* Vídeo de fundo do Login: tela inteira, por baixo da caixa, a 30% */
+.login-video { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease-out; pointer-events: none; }
+.login-video.ativo { opacity: .3; }
+@media (prefers-reduced-motion: reduce) { .login-video { transition: none; } }
+.video-pausa { position: fixed; right: 16px; bottom: 16px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--neutral-text-secondary); background: var(--neutral-surface); color: var(--neutral-text-primary); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+/* Anel de foco por dentro do botão: fica sobre a cor do próprio botão, não sobre o vídeo */
+.video-pausa:focus-visible { outline: 2px solid var(--primary-main); outline-offset: -5px; }
+@media (hover: hover) { .video-pausa:hover { background: var(--neutral-bg); } }
+/* Tela estreita, baixa ou com zoom: o botão sai do canto fixo e fica no fim da página, sem cobrir o formulário */
+@media (max-width: 480px), (max-height: 520px) {
+  .login-page { padding-bottom: 76px; }
+  .video-pausa { position: absolute; }
+}
+/* Alto contraste do Windows: sem vídeo por trás do texto */
+@media (forced-colors: active) { .login-video, .video-pausa { display: none; } }
+.login-box { position: relative; z-index: 1; background: var(--login-caixa); padding: 40px; border-radius: 16px; width: 400px; box-shadow: var(--sombra-login); }
 .login-box h1 { margin-bottom: 28px; }
 .login-box .logo-completa { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .login-box .logo-completa svg { display: block; width: min(200px, 100%); height: auto; }
