@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-gestaopro}
+      POSTGRES_USER: ${DB_USER:-gestaopro}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  setup:
+    build: .
+    command: ["node", "setup.js"]
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-gestaopro}
+      DB_USER: ${DB_USER:-gestaopro}
+      DB_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Configure ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Configure ADMIN_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      TRUST_PROXY: '1'
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-gestaopro}
+      DB_USER: ${DB_USER:-gestaopro}
+      DB_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD}
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    ports:
+      - '127.0.0.1:3001:3001'
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  pgdata:

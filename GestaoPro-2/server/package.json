@@ -1,0 +1,1 @@
+{"name":"gestaopro-server","version":"2.0.0","private":true,"type":"module","scripts":{"start":"node index.js","dev":"node --watch index.js","db:setup":"node setup.js"},"dependencies":{"express":"^4.21.2","pg":"^8.13.1","dotenv":"^16.4.7","helmet":"^8.0.0","express-rate-limit":"^7.5.0","cookie-parser":"^1.4.7"}}
