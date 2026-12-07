@@ -9,6 +9,7 @@ import Vendas from './pages/Vendas'
 import Financeiro from './pages/Financeiro'
 import Notificacoes from './pages/Notificacoes'
 import Configuracoes from './pages/Configuracoes'
+import { LogoIcone } from './components/Logo'
 
 function App() {
   const [autenticado, setAutenticado] = useState(null)
@@ -23,7 +24,9 @@ function App() {
     try { await api.post('/logout', {}); setAutenticado(false) }
     catch { alert('Não foi possível encerrar a sessão. Tente novamente.') }
   }
-  if (autenticado === null) return <p>Verificando sessão...</p>
+  if (autenticado === null) return (
+    <div className="verificando" role="status"><LogoIcone /><p>Verificando sessão...</p></div>
+  )
 
   if (!autenticado) {
     return <Login onLogin={handleLogin} />

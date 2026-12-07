@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import api from '../services/api'
 
+// Tipos com cor do tema; outro tipo usa a cor enviada pela API (cor_bg), como antes.
+const TIPOS_COM_COR = ['alerta', 'warn', 'info']
+
 export default function Notificacoes() {
   const [notificacoes, setNotificacoes] = useState([])
   const [loading, setLoading] = useState(true)
@@ -23,7 +26,7 @@ export default function Notificacoes() {
         <div className="notif-list">
           {notificacoes.map(n => (
             <div key={n.id} className="notif-item">
-              <div className="icon" style={{ background: n.cor_bg }}>{n.icone}</div>
+              <div className={`icon ${TIPOS_COM_COR.includes(n.tipo) ? n.tipo : ''}`} style={TIPOS_COM_COR.includes(n.tipo) ? undefined : { background: n.cor_bg }}>{n.icone}</div>
               <div style={{ flex: 1 }}>
                 <div className="title">{n.titulo}</div>
                 <div className="desc">{n.descricao}</div>

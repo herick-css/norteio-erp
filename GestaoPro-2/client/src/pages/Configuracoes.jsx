@@ -56,9 +56,9 @@ export default function Configuracoes() {
       <div style={{ padding: 24 }}>
         {mensagem && (
           <div style={{ padding: 12, borderRadius: 8, marginBottom: 20, fontSize: 14, fontWeight: 500,
-            background: mensagem.startsWith('✅') ? '#d1fae5' : '#fee2e2',
-            color: mensagem.startsWith('✅') ? '#065f46' : '#991b1b',
-            border: `1px solid ${mensagem.startsWith('✅') ? '#a7f3d0' : '#fecaca'}`
+            background: mensagem.startsWith('✅') ? 'var(--success-light-bg)' : 'var(--danger-light-bg)',
+            color: mensagem.startsWith('✅') ? 'var(--success-dark-text)' : 'var(--danger-dark-text)',
+            border: `1px solid ${mensagem.startsWith('✅') ? 'var(--success-border)' : 'var(--danger-border)'}`
           }}>{mensagem}</div>
         )}
         <form onSubmit={salvar}>

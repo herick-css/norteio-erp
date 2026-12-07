@@ -52,19 +52,19 @@ export default function Financeiro() {
     <>
       <div className="cards">
         <div className="card">
-          <div className="card-icon" style={{ background: '#d1fae5' }}>⬆️</div>
+          <div className="card-icon" style={{ background: 'var(--success-light-bg)' }}>⬆️</div>
           <div className="label">Total Entradas</div>
-          <div className="value" style={{ color: '#10b981' }}>{formatMoney(totalEntradas)}</div>
+          <div className="value" style={{ color: 'var(--success-main)' }}>{formatMoney(totalEntradas)}</div>
         </div>
         <div className="card">
-          <div className="card-icon" style={{ background: '#fee2e2' }}>⬇️</div>
+          <div className="card-icon" style={{ background: 'var(--danger-light-bg)' }}>⬇️</div>
           <div className="label">Total Saídas</div>
-          <div className="value" style={{ color: '#ef4444' }}>{formatMoney(totalSaidas)}</div>
+          <div className="value" style={{ color: 'var(--danger-main)' }}>{formatMoney(totalSaidas)}</div>
         </div>
         <div className="card">
-          <div className="card-icon" style={{ background: saldo >= 0 ? '#dbeafe' : '#fee2e2' }}>💵</div>
+          <div className="card-icon" style={{ background: saldo >= 0 ? 'var(--primary-light-bg)' : 'var(--danger-light-bg)' }}>💵</div>
           <div className="label">Saldo</div>
-          <div className="value" style={{ color: saldo >= 0 ? '#2563eb' : '#ef4444' }}>{formatMoney(saldo)}</div>
+          <div className="value" style={{ color: saldo >= 0 ? 'var(--primary-texto)' : 'var(--danger-main)' }}>{formatMoney(saldo)}</div>
         </div>
       </div>
 
@@ -86,7 +86,7 @@ export default function Financeiro() {
                 <td>{t.descricao}</td>
                 <td>{t.categoria}</td>
                 <td><span className={`tag ${t.tipo === 'entrada' ? 'tag-green' : 'tag-red'}`}>{t.tipo === 'entrada' ? 'Entrada' : 'Saída'}</span></td>
-                <td style={{ color: t.tipo === 'entrada' ? '#10b981' : '#ef4444', fontWeight: 700 }}>{t.tipo === 'entrada' ? '+' : '-'} {formatMoney(Number(t.valor) || 0)}</td>
+                <td style={{ color: t.tipo === 'entrada' ? 'var(--success-main)' : 'var(--danger-main)', fontWeight: 700 }}>{t.tipo === 'entrada' ? '+' : '-'} {formatMoney(Number(t.valor) || 0)}</td>
                 <td>
                   {t.venda_id ? <span>Via venda</span> : <button className="btn btn-outline btn-sm" onClick={() => setModal(t)}><Pencil size={12} /></button>}
                 </td>
@@ -120,18 +120,18 @@ export default function Financeiro() {
           footer={<button className="btn btn-primary" onClick={() => setRelatorio(null)}>Fechar</button>}>
           <div style={{ marginBottom: 20 }}>
             <p>Competência: {relatorio.mes}</p>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid var(--neutral-border)' }}>
               <span>Total Vendido (unidades)</span><strong>{relatorio.total_vendido}</strong>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
-              <span>Total em Entradas</span><strong style={{ color: '#10b981' }}>{formatMoney(Number(relatorio.total_entradas) || 0)}</strong>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid var(--neutral-border)' }}>
+              <span>Total em Entradas</span><strong style={{ color: 'var(--success-main)' }}>{formatMoney(Number(relatorio.total_entradas) || 0)}</strong>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
-              <span>Total em Saídas</span><strong style={{ color: '#ef4444' }}>{formatMoney(Number(relatorio.total_saidas) || 0)}</strong>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid var(--neutral-border)' }}>
+              <span>Total em Saídas</span><strong style={{ color: 'var(--danger-main)' }}>{formatMoney(Number(relatorio.total_saidas) || 0)}</strong>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', padding: '14px 0', fontSize: 16 }}>
               <span><strong>Resultado Final</strong></span>
-              <strong style={{ color: (Number(relatorio.saldo) || 0) >= 0 ? '#10b981' : '#ef4444' }}>
+              <strong style={{ color: (Number(relatorio.saldo) || 0) >= 0 ? 'var(--success-main)' : 'var(--danger-main)' }}>
                 {(Number(relatorio.saldo) || 0) >= 0 ? 'Saldo positivo' : 'Saldo negativo'}: {formatMoney(Math.abs(Number(relatorio.saldo) || 0))}
               </strong>
             </div>

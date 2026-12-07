@@ -60,9 +60,9 @@ export default function Produtos() {
           <h3>📦 Produtos</h3>
           <div style={{ display: 'flex', gap: 10 }}>
             <div style={{ position: 'relative' }}>
-              <Search size={16} style={{ position: 'absolute', left: 10, top: 8, color: 'var(--muted)' }} />
+              <Search size={16} style={{ position: 'absolute', left: 10, top: 8, color: 'var(--neutral-text-secondary)' }} />
               <input type="text" placeholder="Buscar..." value={busca} onChange={e => setBusca(e.target.value)}
-                style={{ padding: '6px 12px 6px 32px', borderRadius: 8, border: '1px solid var(--border)', fontSize: 13 }} />
+                style={{ padding: '6px 12px 6px 32px', borderRadius: 8, border: '1px solid var(--campo-borda)', fontSize: 13, background: 'var(--neutral-surface)', color: 'var(--neutral-text-primary)' }} />
             </div>
             <button className="btn btn-primary btn-sm" onClick={() => setModal({})}>
               <Plus size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} /> Novo
